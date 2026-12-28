@@ -4,7 +4,9 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "test": "echo \"Error: no test specified\" &amp;&amp; exit 1",
+    "health": "node check-health.cjs",
+    "test:health": "node --test local/local.test.cjs check-health.contract.cjs",
+    "test": "npm run test:health",
     "dev": "ts-node-dev -r tsconfig-paths/register --inspect --transpile-only --ignore-watch node_modules src/shared/http/server.ts",
     "lint": "eslint . --ext .ts",
     "lint-fix": "eslint . --ext .ts --fix"
